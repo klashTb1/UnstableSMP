@@ -1,0 +1,74 @@
+# ===== Unstable SMP configuration =====
+autosave-minutes: 5
+
+lobby:
+  send-on-join: true
+  give-menu-item: true
+  protect-radius: 60        # -1 = protect the whole lobby world
+  # spawn is set in-game with /unstable lobby set
+play:
+  world: world              # world players enter when pressing Play
+  cooldown-seconds: 3
+
+factions:
+  max-members-base: 10
+  max-members-per-level: 5
+  max-claims-base: 5
+  max-claims-per-level: 3
+  xp-per-level: 500         # XP needed = level * this
+  xp-per-kill: 25
+  friendly-fire: false
+  invite-expire-seconds: 60
+  # Minimum rank for each action: RECRUIT MEMBER OFFICER GENERAL CO_LEADER LEADER
+  permissions:
+    invite: OFFICER
+    kick: GENERAL
+    promote: CO_LEADER
+    claim: CO_LEADER
+    unclaim: CO_LEADER
+    sethome: CO_LEADER
+    diplomacy: CO_LEADER
+    kits: CO_LEADER
+    kitgive: GENERAL
+    description: CO_LEADER
+  missions:
+    kill_players: { amount: 5,  xp: 300, description: "Kill 5 players" }
+    kill_bots:    { amount: 20, xp: 200, description: "Kill 20 bots" }
+
+power:
+  max-energy: 100
+  energy-regen-per-second: 2.0
+  max-ability-level: 5
+  points-per-kill: 1
+  cooldowns:               # seconds, overrides defaults
+    dash: 4
+    teleport: 8
+    explosion: 15
+    shield: 20
+    void_strike: 12
+    transformation: 60
+    energy_blast: 6
+
+spoke:
+  energy-cost-transform: 50
+  energy-cost-beam: 30
+  energy-cost-ultimate: 100
+  transform-seconds: 20
+  cooldown-transform: 90
+  cooldown-beam: 8
+  cooldown-ultimate: 180
+  drop-chance-boss: 0.002   # chance to unlock Spoke's Power when killing a boss bot
+
+stasis:
+  radius: 6
+  default-seconds: 60       # 0 = only an admin can release
+  # location set with /stasis set
+
+bots:
+  friendly: { name: "<green>Friendly Bot",  health: 30,  damage: 4,  weapon: STONE_SWORD,      armor: IRON,      respawn-seconds: 0 }
+  enemy:    { name: "<red>Enemy Bot",       health: 40,  damage: 5,  weapon: IRON_SWORD,       armor: CHAINMAIL, respawn-seconds: 30 }
+  guard:    { name: "<gold>Guard Bot",      health: 60,  damage: 7,  weapon: DIAMOND_SWORD,    armor: DIAMOND,   respawn-seconds: 60 }
+  soldier:  { name: "<aqua>Faction Soldier", health: 50, damage: 6,  weapon: IRON_SWORD,       armor: IRON,      respawn-seconds: 45 }
+  boss:     { name: "<dark_red><bold>Boss Bot", health: 400, damage: 14, weapon: NETHERITE_SWORD, armor: NETHERITE, respawn-seconds: 600 }
+  training: { name: "<yellow>Training Bot", health: 100, damage: 0,  weapon: AIR,              armor: LEATHER,   respawn-seconds: 0 }
+  null:     { name: "<dark_purple>NULL Bot", health: 120, damage: 9, weapon: NETHERITE_AXE,    armor: NETHERITE, respawn-seconds: 120 }

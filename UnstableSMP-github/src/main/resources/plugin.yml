@@ -1,0 +1,40 @@
+name: UnstableSMP
+version: 1.0.0
+main: com.unstable.smp.UnstableSMP
+api-version: '1.21'
+author: Unstable
+description: Unstable SMP - lobby, factions, bots, weapons, NULL and Spoke powers, stasis chamber.
+commands:
+  unstable:
+    description: Main Unstable SMP command
+    aliases: [us, usmp]
+  faction:
+    description: Faction commands
+    aliases: [f, fac]
+  null:
+    description: NULL Power commands
+    aliases: [nullpower]
+  spoke:
+    description: Spoke's Power commands
+  stasis:
+    description: Stasis Chamber commands
+  play:
+    description: Leave the lobby and enter the survival world
+permissions:
+  unstable.use:
+    default: true
+  unstable.faction:
+    default: true
+  unstable.power:
+    default: true
+  unstable.play:
+    default: true
+  unstable.stasis.use:
+    default: op
+  unstable.weapons.give:
+    default: op
+  unstable.buildings.teleport:
+    default: op
+  unstable.admin:
+    default: op
+    description: All admin commands and protection bypass
